@@ -1,0 +1,171 @@
+DIALTIME  BBS Clock Guardian for The Major BBS v10          Install Guide  v1.0
+==============================================================================
+By Marc (Dialsoft) and Claude (Anthropic AI).
+
+DIALTIME keeps The Major BBS v10 on the right time zone and time of day.
+It knows the daylight saving time (DST) rules, checks the BBS clock, the
+BBS's GMT offset and the Windows time zone every few minutes, asks
+internet time servers how far the Windows clock is off, fixes what it is
+allowed to fix, and tells you about the rest.
+
+WHAT YOU NEED
+- The Major BBS v10 (default folder C:\BBSV10) on Windows 7 or newer.
+- Nothing else.  DIALTIME installs no runtimes and no registry entries.
+- For the optional Windows clock and time zone fixes: the BBS must run
+  as administrator (Windows only lets administrators set the clock).
+
+OPTION A: INSTALLER (easiest)
+1. Shut the BBS down completely.
+2. Double-click DIALTIME-v1.0-Setup.exe.
+   Windows may say "Windows protected your PC" because the file is new
+   and unsigned: click "More info", then "Run anyway".
+3. Check the folder (C:\BBSV10) and click Install.  The installer will
+   not continue while the BBS is running.
+4. Add the menu page (below) and start the BBS.
+
+OPTION B: ZIP
+1. Shut the BBS down completely.
+2. Unzip DIALTIME-v1.0.zip into C:\BBSV10, keeping folders.
+3. Add the menu page (below) and start the BBS.
+
+WHAT GETS INSTALLED
+In C:\BBSV10 (the BBS only looks for modules here):
+    DIALTIME.DLL   the module
+    DIALTIME.MDF   module definition
+    DIALTIME.MSG   options and texts (the BBS builds DIALTIME.MCV from it)
+In C:\BBSV10\DIALTIME (everything else):
+    DIALTIME.TXT   this guide          DIALTIME.RLN  release notes
+    DIALMRG.EXE    keeps your MSG edits when you upgrade
+    DIALUNIN.EXE   uninstaller (installer version only)
+Created by DIALTIME:
+    DIALTIME.CFG   settings screen values
+    DIALTIME.LOG   problems, fixes and changes (renamed DIALTIME.OLD at
+                   256 KB)
+    DIALTIME.CHK   a tiny file DIALTIME writes to test the BBS's GMT clock
+
+ADD IT TO THE MENU TREE (required)
+In the Menu Tree editor add a module page for "DIALTIME Clock Guardian",
+for example in your Sysop menu.  The BBS only loads a module while a menu
+page uses it, and DIALTIME only guards the clock while it is loaded.
+Optional: add a second page in your Main menu so callers can see the time
+page.  If DIALTIME is missing from the offline Menu Tree editor's pick
+list, add the page with Menu Magician while the BBS is running.
+
+CHECK IT LOADED
+After adding the page, restart the BBS.  In the audit trail look for:
+    DIALTIME LOADED              every start
+If you see DIALTIME OLD DIALTIME.MSG instead, the DIALTIME.MSG in
+C:\BBSV10 is not the one from this release: install it again.  DIALTIME
+switches itself off rather than risk the BBS.
+
+WHAT IT CHECKS
+    BBS clock         the time the BBS shows (today()/now()) against the
+                      correct local time for your zone
+    BBS GMT offset    the BBS's "seconds between GMT and local time"
+                      (ztzone), used for Internet mail dates, file times
+                      and GMT stamps.  The BBS works it out at startup, so
+                      after a DST change it is an hour off until a restart.
+                      DIALTIME measures it and corrects it within seconds.
+    Windows zone      the Windows time zone and its "adjust for daylight
+                      saving time automatically" switch
+    Windows clock     how far it is off, from internet time servers (NTP,
+                      UDP port 123).  The BBS never waits: servers are
+                      asked in the background.
+    TZ in the BBS     a TZ variable inside the BBS that overrides Windows
+
+WHAT IT FIXES (each is a setting)
+    Fix the BBS's own time settings      YES by default.  Corrects the
+        BBS's GMT offset and a wrong TZ variable inside the BBS.  Nothing
+        outside the BBS changes, and every change is checked: if it does
+        not help, it is undone.
+    Fix the Windows clock automatically  NO by default.  When turned on,
+        DIALTIME sets the Windows clock when enough time servers agree it
+        is off, by at least "Fix when off by seconds" and at most "Largest
+        automatic fix in minutes", no more than every 10 minutes.
+    Fix the Windows time zone            NO by default.  When turned on,
+        DIALTIME sets the Windows time zone to yours (with automatic DST)
+        when it is wrong, at most once an hour.
+    The two Windows fixes change the whole computer, which is why they
+    are off until you turn them on (S on the sysop page).  The F command
+    on the sysop page makes any of these fixes once, after you type YES,
+    whatever the settings say.
+
+THE SYSOP PAGE
+Users with the sysop key (CFGKEY, default SYSOP) see a big clock, the
+correct time, the zone, the next DST change and one line per check:
+    OK (green)   WRONG (red)   WARN (yellow)   -- (not checked yet)
+Commands: C check now, F fix now, S settings, L log, A about, X exit,
+ENTER refresh.  While a problem is open, sysops also get a red box at
+logon (setting "Warn sysops at logon").
+
+THE CALLERS' PAGE
+Everybody else gets a page with a big clock, the date, the time zone, UTC
+and the next DST change (setting "Callers can see the time page").
+
+TEXT VARIABLES
+For menus and text blocks:  DIALTZ (EST), DIALUTC (03:04 UTC),
+DIALUTCOFS (-05:00), DIALTIME (10:04 PM), DIALDSTCHG (next clock change,
+like EDT 03/14/2027 2:00 AM).
+
+SETTINGS
+Every option is in DIALTIME.MSG (edit with your usual configuration
+tool, under "DIALTIME BBS Clock Guardian").  Sysops can also change them
+live on the settings screen (S on the sysop page); those are saved in
+DIALTIME\DIALTIME.CFG and are in effect at once, no restart.  Set "Let
+the sysop screen override these?" to NO to use only the MSG.
+
+    Time zone             EASTERN (default), CENTRAL, MOUNTAIN, ARIZONA,
+                          PACIFIC, ALASKA, HAWAII, ATLANTIC, NEWFOUND,
+                          UTC, LONDON, BERLIN, HELSINKI or CUSTOM
+    Custom zone           UTC offset (like -05:00), DST rule (NONE, US or
+                          EU) and the two short names (like EST and EDT)
+    Windows zone name     the Windows zone DIALTIME expects; blank = the
+                          usual one for your zone (Eastern Standard Time)
+    Check every minutes   1-60 (default 5)
+    Internet time         on/off, every 5-1440 minutes (default 60), three
+                          servers (time.nist.gov, pool.ntp.org,
+                          time.windows.com), how many must agree (2), how
+                          long to wait for each (3 seconds)
+    Warn when off by      seconds (default 5)
+    Fixes                 see WHAT IT FIXES above
+    Alerts                audit trail on/off, repeat after minutes (60),
+                          audit note at DST changes, logon box for sysops
+    Callers' page         on/off; 24-hour clock; text variables on/off
+    Log detail            NORMAL (problems, fixes, changes) or DETAIL
+                          (also every check and every server answer)
+
+UPGRADING
+The installer keeps a copy of the old files in DIALTIME\BACKUP and merges
+your DIALTIME.MSG text and option edits into the new DIALTIME.MSG.
+Zip users: copy C:\BBSV10\DIALTIME.MSG to C:\BBSV10\DIALTIME\OLD.MSG
+before unzipping, then run in C:\BBSV10:
+    DIALTIME\DIALMRG DIALTIME\OLD.MSG DIALTIME.MSG DIALTIME.MSG
+
+UNINSTALL
+Run C:\BBSV10\DIALTIME\DIALUNIN.EXE with the BBS shut down, then remove
+the module page from the Menu Tree.  Nothing DIALTIME changed in Windows
+is undone (a correct clock and zone are left correct).
+
+TESTING
+Every build runs the full test suite before anything is packaged: every
+zone against the IANA time zone database (15 million moments and 880
+clock changes, 1990-2037), the time server client against a fake server
+that answers right, late, wrongly or not at all, and the real module on a
+simulated computer: DST changes, wrong TZ, wrong Windows zone, wrong
+clock, lying and refusing time servers, missing administrator rights,
+every page and the settings screen.
+
+SOURCES
+    The Major BBS v10 module SDK and Developer's Guide (rtkick, today(),
+      now(), ztzone, getFileGMT(), register_textvar, FSD, MSG options)
+      https://github.com/TheMajorBBS/MBBS-v10-module-SDK
+    15 U.S.C. 260a (U.S. daylight saving time, Energy Policy Act of 2005)
+    EU Directive 2000/84/EC (summer time)
+    IANA time zone database (zone list, used by the tests)
+    RFC 5905 (NTP version 4), RFC 4330 (SNTP)
+    Microsoft Win32 documentation (SetSystemTime,
+      SetDynamicTimeZoneInformation, time zone registry data)
+
+CREDITS
+    Marc (Dialsoft)          idea, design, testing on a live board
+    Claude (Anthropic AI)    design, code, builds and tests
