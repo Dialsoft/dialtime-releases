@@ -1,14 +1,14 @@
 {
   "name": "DIALTIME",
   "description": "BBS Clock Guardian: keeps The Major BBS v10 on the right time zone and time of day",
-  "version": "1.0",
-  "tag": "DIALTIME-v1.0",
-  "published": "2026-12-21",
-  "setup": "https://github.com/Dialsoft/dialtime-releases/releases/download/DIALTIME-v1.0/DIALTIME-v1.0-Setup.exe",
-  "setup_size": 238232,
-  "zip": "https://github.com/Dialsoft/dialtime-releases/releases/download/DIALTIME-v1.0/DIALTIME-v1.0.zip",
-  "zip_size": 82649,
-  "release": "https://github.com/Dialsoft/dialtime-releases/releases/tag/DIALTIME-v1.0",
+  "version": "1.1",
+  "tag": "DIALTIME-v1.1",
+  "published": "2026-12-22",
+  "setup": "https://github.com/Dialsoft/dialtime-releases/releases/download/DIALTIME-v1.1/DIALTIME-v1.1-Setup.exe",
+  "setup_size": 239644,
+  "zip": "https://github.com/Dialsoft/dialtime-releases/releases/download/DIALTIME-v1.1/DIALTIME-v1.1.zip",
+  "zip_size": 84072,
+  "release": "https://github.com/Dialsoft/dialtime-releases/releases/tag/DIALTIME-v1.1",
   "notes": "https://raw.githubusercontent.com/Dialsoft/dialtime-releases/main/RELEASE_NOTES.md",
   "install": "https://raw.githubusercontent.com/Dialsoft/dialtime-releases/main/INSTALL.TXT"
 }
