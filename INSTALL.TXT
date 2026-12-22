@@ -1,4 +1,4 @@
-DIALTIME  BBS Clock Guardian for The Major BBS v10          Install Guide  v1.0
+DIALTIME  BBS Clock Guardian for The Major BBS v10          Install Guide  v1.1
 ==============================================================================
 By Marc (Dialsoft) and Claude (Anthropic AI).
 
@@ -16,7 +16,7 @@ WHAT YOU NEED
 
 OPTION A: INSTALLER (easiest)
 1. Shut the BBS down completely.
-2. Double-click DIALTIME-v1.0-Setup.exe.
+2. Double-click DIALTIME-v1.1-Setup.exe.
    Windows may say "Windows protected your PC" because the file is new
    and unsigned: click "More info", then "Run anyway".
 3. Check the folder (C:\BBSV10) and click Install.  The installer will
@@ -25,7 +25,7 @@ OPTION A: INSTALLER (easiest)
 
 OPTION B: ZIP
 1. Shut the BBS down completely.
-2. Unzip DIALTIME-v1.0.zip into C:\BBSV10, keeping folders.
+2. Unzip DIALTIME-v1.1.zip into C:\BBSV10, keeping folders.
 3. Add the menu page (below) and start the BBS.
 
 WHAT GETS INSTALLED
