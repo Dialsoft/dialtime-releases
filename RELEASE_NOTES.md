@@ -7,6 +7,37 @@
 Newest first. Each `## vX.Y` section becomes a GitHub release (zip + Setup.exe)
 and is shipped inside the package as DIALTIME\DIALTIME.RLN.
 
+## v1.2.2 (2026-12-24) No more Windows threads
+
+> Time servers are now asked through the BBS's own internet routines
+
+- **No Windows threads any more.** Before, a Windows thread asked the time
+  servers. Now DIALTIME uses the BBS's own non-blocking connections (GALTCPIP)
+  and name lookup (GALDNS), as section 32.2 of the v10 Developer's Guide asks.
+  Each step does what is ready and returns, so callers are never held up.
+- **Shutting down is immediate.** It could wait up to 20 seconds for a time
+  server before, and then ended the thread by force.
+- DIALTIME now needs the BBS modules GALTCPIP and GALDNS (TCP/IP and Domain
+  Name Service). They are part of The Major BBS v10. Time servers are looked up
+  through the name server set in the BBS, no longer through Windows.
+- A time server has to be a name or an IPv4 address. An IPv6 address is shown as
+  not supported.
+- Settings, data and `DIALTIME.MSG` options have not changed.
+
+## v1.2.1 (2026-12-24) New installer
+
+> A new installer and uninstaller, with the Dialsoft logo animation
+
+- Every build now has a revision number of its own, such as 1.2.1. The last
+  number goes up with each build, and the file name, the setup and uninstall
+  windows, Windows Settings, the program and these notes all show it.
+- **New installer.** It checks your folder as you type, finds the version you have, and says what to do next when it is done. Your settings and data are kept, as before.
+- **It notices a running BBS**, waits until you have shut it down, and never replaces files under it. That also holds for a silent installation (`/S`).
+- **New uninstaller.** It lists what goes and what stays. Your data is only deleted when you tick the box and confirm it.
+- **Listed in Windows Settings > Apps**, so you can remove it there too. For this, Setup now writes one registry entry.
+- `DIALINST.LOG` in the DIALTIME folder records what Setup did.
+- The module itself has not changed.
+
 ## v1.1 (2026-12-22) Settings screen fix
 
 > Fixes the settings screen, which could show values in the wrong boxes
