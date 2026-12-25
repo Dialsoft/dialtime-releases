@@ -1,4 +1,4 @@
-DIALTIME  BBS Clock Guardian for The Major BBS v10          Install Guide  v1.1
+DIALTIME  BBS Clock Guardian for The Major BBS v10          Install Guide  v1.2.1
 ==============================================================================
 By Marc (Dialsoft) and Claude (Anthropic AI).
 
@@ -10,13 +10,14 @@ allowed to fix, and tells you about the rest.
 
 WHAT YOU NEED
 - The Major BBS v10 (default folder C:\BBSV10) on Windows 7 or newer.
-- Nothing else.  DIALTIME installs no runtimes and no registry entries.
+- Nothing else.  DIALTIME installs no runtimes.  Setup adds one entry to
+  Windows Settings > Apps, so you can uninstall it there.
 - For the optional Windows clock and time zone fixes: the BBS must run
   as administrator (Windows only lets administrators set the clock).
 
 OPTION A: INSTALLER (easiest)
 1. Shut the BBS down completely.
-2. Double-click DIALTIME-v1.1-Setup.exe.
+2. Double-click DIALTIME-v1.2.1-Setup.exe.
    Windows may say "Windows protected your PC" because the file is new
    and unsigned: click "More info", then "Run anyway".
 3. Check the folder (C:\BBSV10) and click Install.  The installer will
@@ -25,7 +26,7 @@ OPTION A: INSTALLER (easiest)
 
 OPTION B: ZIP
 1. Shut the BBS down completely.
-2. Unzip DIALTIME-v1.1.zip into C:\BBSV10, keeping folders.
+2. Unzip DIALTIME-v1.2.zip into C:\BBSV10, keeping folders.
 3. Add the menu page (below) and start the BBS.
 
 WHAT GETS INSTALLED
