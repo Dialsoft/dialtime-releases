@@ -7,6 +7,18 @@
 Newest first. Each `## vX.Y` section becomes a GitHub release (zip + Setup.exe)
 and is shipped inside the package as DIALTIME\DIALTIME.RLN.
 
+## v1.2.3 (2026-12-26) Settings screen opens
+
+> The settings screen no longer locks up the sysop who opens it
+
+Fixed
+- **S** (settings) locked up the channel: the screen never came and no key
+  was taken any more. The BBS locks the keyboard until such a screen has
+  been sent, and DIALTIME forgot to send it. Every version up to 1.2.2
+  has this fault.
+
+Nothing else has changed. Your settings and data stay as they are.
+
 ## v1.2.2 (2026-12-24) No more Windows threads
 
 > Time servers are now asked through the BBS's own internet routines
